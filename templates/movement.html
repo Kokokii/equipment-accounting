@@ -1,0 +1,95 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Перемещение{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Перемещение техники</h1>
+
+<div class="form-panel">
+    <div class="section-title">Оформить перемещение</div>
+
+    <form method="POST">
+        <div class="row">
+            <div class="col-md-3 mb-3">
+                <label class="form-label">Техника</label>
+                <select name="equipment_id" class="form-select" required>
+                    <option value="">Выберите технику</option>
+                    {% for item in equipment_items %}
+                        <option value="{{ item.id }}">{{ item.inventory_number }} - {{ item.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="form-label">Из подразделения</label>
+                <select name="from_department_id" class="form-select" required>
+                    <option value="">Выберите подразделение</option>
+                    {% for department in departments %}
+                        <option value="{{ department.id }}">{{ department.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="form-label">В подразделение</label>
+                <select name="to_department_id" class="form-select" required>
+                    <option value="">Выберите подразделение</option>
+                    {% for department in departments %}
+                        <option value="{{ department.id }}">{{ department.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="form-label">Дата перемещения</label>
+                <input type="date" name="movement_date" class="form-control" required>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Комментарий</label>
+            <textarea name="comment" class="form-control" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Переместить</button>
+    </form>
+</div>
+
+<div class="table-panel mt-4">
+    <div class="section-title">История перемещений</div>
+
+    {% if movements %}
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Техника</th>
+                    <th>Из подразделения</th>
+                    <th>В подразделение</th>
+                    <th>Дата</th>
+                    <th>Комментарий</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in movements %}
+                <tr>
+                    <td>{{ item.id }}</td>
+                    <td>
+                        <div class="fw-semibold">{{ item.equipment.name }}</div>
+                        <div class="small-note">Инв. № {{ item.equipment.inventory_number }}</div>
+                    </td>
+                    <td>{{ item.from_department.name }}</td>
+                    <td>{{ item.to_department.name }}</td>
+                    <td>{{ item.movement_date }}</td>
+                    <td>{{ item.comment or '' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p class="empty-text">Перемещений пока нет.</p>
+    {% endif %}
+</div>
+{% endblock %}

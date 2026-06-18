@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Редактирование подразделения{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Редактирование подразделения</h1>
+
+<div class="form-panel">
+    <div class="section-title">Изменить данные подразделения</div>
+
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Название подразделения</label>
+            <input type="text" name="name" class="form-control" value="{{ department.name }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Описание</label>
+            <textarea name="description" class="form-control" rows="3">{{ department.description }}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+        <a href="{{ url_for('departments') }}" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+{% endblock %}

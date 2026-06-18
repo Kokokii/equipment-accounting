@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Редактирование техники{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Редактирование техники</h1>
+
+<div class="form-panel">
+    <div class="section-title">Изменить данные техники</div>
+
+    <form method="POST">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Инвентарный номер</label>
+                <input type="text" name="inventory_number" class="form-control" value="{{ equipment_item.inventory_number }}" required>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Наименование</label>
+                <input type="text" name="name" class="form-control" value="{{ equipment_item.name }}" required>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Тип техники</label>
+                <input type="text" name="equipment_type" class="form-control" value="{{ equipment_item.equipment_type }}" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Производитель</label>
+                <input type="text" name="manufacturer" class="form-control" value="{{ equipment_item.manufacturer }}">
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Модель</label>
+                <input type="text" name="model" class="form-control" value="{{ equipment_item.model }}">
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Серийный номер</label>
+                <input type="text" name="serial_number" class="form-control" value="{{ equipment_item.serial_number }}">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-3 mb-3">
+                <label class="form-label">Состояние</label>
+                <select name="condition" class="form-select">
+                    <option value="Исправна" {% if equipment_item.condition == "Исправна" %}selected{% endif %}>Исправна</option>
+                    <option value="Неисправна" {% if equipment_item.condition == "Неисправна" %}selected{% endif %}>Неисправна</option>
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="form-label">Статус</label>
+                <select name="status" class="form-select">
+                    <option value="В эксплуатации" {% if equipment_item.status == "В эксплуатации" %}selected{% endif %}>В эксплуатации</option>
+                    <option value="На складе" {% if equipment_item.status == "На складе" %}selected{% endif %}>На складе</option>
+                    <option value="Списана" {% if equipment_item.status == "Списана" %}selected{% endif %}>Списана</option>
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="form-label">Подразделение</label>
+                <select name="department_id" class="form-select" required>
+                    {% for department in departments %}
+                        <option value="{{ department.id }}"
+                            {% if department.id == equipment_item.department_id %}selected{% endif %}>
+                            {{ department.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="form-label">Сотрудник</label>
+                <select name="employee_id" class="form-select">
+                    <option value="">Не назначен</option>
+                    {% for employee in employees %}
+                        <option value="{{ employee.id }}"
+                            {% if equipment_item.employee_id == employee.id %}selected{% endif %}>
+                            {{ employee.last_name }} {{ employee.first_name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+        <a href="{{ url_for('equipment') }}" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+{% endblock %}

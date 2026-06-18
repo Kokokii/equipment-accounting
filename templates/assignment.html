@@ -1,0 +1,106 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Закрепление{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Закрепление техники</h1>
+
+<div class="form-panel">
+    <div class="section-title">Оформить закрепление</div>
+
+    <form method="POST">
+        <div class="row">
+            <div class="col-md-3 mb-3">
+                <label class="form-label">Техника</label>
+                <select name="equipment_id" class="form-select" required>
+                    <option value="">Выберите технику</option>
+                    {% for item in equipment_items %}
+                        <option value="{{ item.id }}">{{ item.inventory_number }} - {{ item.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="form-label">Сотрудник</label>
+                <select name="employee_id" class="form-select" required>
+                    <option value="">Выберите сотрудника</option>
+                    {% for employee in employees %}
+                        <option value="{{ employee.id }}">
+                            {{ employee.last_name }} {{ employee.first_name }} {{ employee.middle_name or '' }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="form-label">Подразделение</label>
+                <select name="department_id" class="form-select" required>
+                    <option value="">Выберите подразделение</option>
+                    {% for department in departments %}
+                        <option value="{{ department.id }}">{{ department.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="form-label">Дата закрепления</label>
+                <input type="date" name="assignment_date" class="form-control" required>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Комментарий</label>
+            <textarea name="comment" class="form-control" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Закрепить</button>
+    </form>
+</div>
+
+<div class="table-panel mt-4">
+    <div class="section-title">История закрепления</div>
+
+    {% if assignments %}
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Техника</th>
+                    <th>Сотрудник</th>
+                    <th>Подразделение</th>
+                    <th>Дата</th>
+                    <th>Комментарий</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in assignments %}
+                <tr>
+                    <td>{{ item.id }}</td>
+                    <td>
+                        <div class="fw-semibold">{{ item.equipment.name }}</div>
+                        <div class="small-note">Инв. № {{ item.equipment.inventory_number }}</div>
+                    </td>
+                    <td>
+                        <div class="fw-semibold">
+                            {{ item.employee.last_name }} {{ item.employee.first_name }} {{ item.employee.middle_name or '' }}
+                        </div>
+                        {% if item.employee.phone or item.employee.email %}
+                            <div class="small-note">
+                                {{ item.employee.phone or '' }}{% if item.employee.phone and item.employee.email %}, {% endif %}{{ item.employee.email or '' }}
+                            </div>
+                        {% endif %}
+                    </td>
+                    <td>{{ item.department.name }}</td>
+                    <td>{{ item.assignment_date }}</td>
+                    <td>{{ item.comment or '' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p class="empty-text">Записей пока нет.</p>
+    {% endif %}
+</div>
+{% endblock %}
